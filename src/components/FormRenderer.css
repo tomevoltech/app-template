@@ -1,0 +1,266 @@
+.form-renderer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ── Section ───────────────────────────────────────── */
+.form-section {
+  border: 1px solid #dde1e6;
+  border-radius: 10px;
+  padding: 1.25rem 1.5rem 1.5rem;
+  background: #fff;
+}
+
+.form-section legend {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f3460;
+  padding: 0 0.5rem;
+}
+
+.section-desc {
+  font-size: 0.82rem;
+  color: #777;
+  margin-bottom: 0.75rem;
+}
+
+/* ── Grid ──────────────────────────────────────────── */
+.fields-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem 1.25rem;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-field > label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.required-mark {
+  color: #e74c3c;
+  margin-left: 2px;
+}
+
+.field-hint {
+  font-size: 0.72rem;
+  color: #999;
+  margin-top: -0.15rem;
+}
+
+/* ── Inputs ────────────────────────────────────────── */
+.field-input,
+.field-textarea,
+.field-select {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  background: #fafbfc;
+  color: #1a1a2e;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.field-input:focus,
+.field-textarea:focus,
+.field-select:focus {
+  outline: none;
+  border-color: #0f3460;
+  box-shadow: 0 0 0 2.5px rgba(15, 52, 96, 0.12);
+}
+
+.field-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.field-select {
+  cursor: pointer;
+}
+
+/* ── Checkbox / Multi-select ───────────────────────── */
+.multiselect-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.9rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-label input[type='checkbox'] {
+  width: 1rem;
+  height: 1rem;
+  accent-color: #0f3460;
+  cursor: pointer;
+}
+
+.single-checkbox {
+  padding-top: 0.25rem;
+}
+
+/* ── Advanced Section Toggle ─────────────────────── */
+.advanced-section {
+  margin-top: 0.75rem;
+  border-top: 1px dashed #dde1e6;
+  padding-top: 0.5rem;
+}
+
+.advanced-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: 1px solid #c5cad3;
+  border-radius: 6px;
+  padding: 0.35rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #555;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+
+.advanced-toggle:hover {
+  background: #f0f3f8;
+  border-color: #a0a8b4;
+  color: #333;
+}
+
+.advanced-toggle.open {
+  background: #eef2ff;
+  border-color: #91a7ff;
+  color: #3b5bdb;
+}
+
+.advanced-toggle-icon {
+  font-size: 0.75rem;
+  line-height: 1;
+}
+
+.advanced-count {
+  background: #e9ecef;
+  color: #555;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.4rem;
+  border-radius: 10px;
+  min-width: 1.1rem;
+  text-align: center;
+}
+
+.advanced-toggle.open .advanced-count {
+  background: #dbe4ff;
+  color: #3b5bdb;
+}
+
+.advanced-grid {
+  margin-top: 0.75rem;
+  animation: fadeInAdv 0.2s ease-in;
+}
+
+@keyframes fadeInAdv {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Help Tooltip ──────────────────────────────────── */
+.help-icon-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d0d5dd;
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  cursor: help;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.help-icon:hover {
+  background: #0f3460;
+}
+
+.help-tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a2e;
+  color: #f0f0f0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  width: max-content;
+  max-width: 280px;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  white-space: normal;
+}
+
+.help-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-top-color: #1a1a2e;
+}
+
+.help-icon-wrapper:hover .help-tooltip {
+  display: block;
+}
+
+/* ── Section Help ─────────────────────────────────── */
+.section-legend-wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 640px) {
+  .fields-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-section {
+    padding: 1rem;
+  }
+}

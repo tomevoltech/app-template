@@ -1,0 +1,333 @@
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 6rem;
+}
+
+/* ── Header ────────────────────────────────────────── */
+.app-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.app-header h1 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #16213e;
+}
+
+.app-header p {
+  color: #555;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.header-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.upload-button {
+  background: #eef2ff;
+  color: #3b5bdb;
+  border: 1px solid #bac8ff;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.upload-button:hover {
+  background: #dbe4ff;
+  border-color: #91a7ff;
+}
+
+/* ── Tab Navigation ────────────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #ddd;
+}
+
+.tab-button {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.6rem 1rem;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: #555;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  position: relative;
+}
+
+/* ── Tab Help Tooltip ──────────────────────────────── */
+.tab-help-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.tab-help-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #c5cad3;
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  cursor: help;
+  line-height: 1;
+  margin-left: 2px;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.tab-help-icon:hover {
+  background: #0f3460;
+}
+
+.tab-help-tooltip {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1a1a2e;
+  color: #f0f0f0;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.45;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  width: max-content;
+  max-width: 260px;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  white-space: normal;
+}
+
+.tab-help-tooltip::after {
+  content: '';
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: #1a1a2e;
+}
+
+.tab-help-wrapper:hover .tab-help-tooltip {
+  display: block;
+}
+
+.tab-button:hover {
+  color: #16213e;
+  background: rgba(0, 0, 0, 0.03);
+}
+
+.tab-button.active {
+  color: #0f3460;
+  border-bottom-color: #0f3460;
+  font-weight: 600;
+}
+
+.tab-icon {
+  font-size: 1.1rem;
+}
+
+.tab-badge {
+  color: #27ae60;
+  font-size: 0.6rem;
+  position: absolute;
+  top: 4px;
+  right: 2px;
+}
+
+/* ── Tab Content ───────────────────────────────────── */
+.tab-content {
+  min-height: 400px;
+}
+
+.tab-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.tab-panel-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #16213e;
+  margin: 0;
+}
+
+.reset-tab-button {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #e0a800;
+  border-radius: 6px;
+  background: #fffbea;
+  color: #b58105;
+  cursor: pointer;
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.reset-tab-button:hover {
+  background: #fff3bf;
+  border-color: #c59200;
+  color: #8c6800;
+}
+
+.tab-panel.hidden {
+  display: none;
+}
+
+.tab-panel.visible {
+  display: block;
+  animation: fadeIn 0.25s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Footer ────────────────────────────────────────── */
+.app-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #fff;
+  border-top: 1px solid #ddd;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 100;
+  box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-button {
+  padding: 0.45rem 1rem;
+  border: 1px solid #bbb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 0.85rem;
+  transition: all 0.15s;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: #f5f5f5;
+  border-color: #888;
+}
+
+.nav-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.tab-indicator {
+  font-size: 0.8rem;
+  color: #888;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.footer-actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.reset-button {
+  padding: 0.55rem 1.2rem;
+  border: 1px solid #e74c3c;
+  border-radius: 6px;
+  background: #fff;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+
+.reset-button:hover {
+  background: #fdf0ef;
+}
+
+.submit-button {
+  padding: 0.55rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  background: #0f3460;
+  color: #fff;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #16213e;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ────────────────────────────────────── */
+@media (max-width: 640px) {
+  .app-header h1 { font-size: 1.3rem; }
+
+  .tab-nav {
+    gap: 0.15rem;
+  }
+
+  .tab-button {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.8rem;
+  }
+
+  .tab-label {
+    display: none;
+  }
+
+  .tab-icon {
+    font-size: 1.3rem;
+  }
+
+  .app-footer {
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+  }
+}
